@@ -33,6 +33,11 @@ public class StudentService {
     return studentRepository.search();
   }
 
+  // 受講生管理システム用：全受講生を検索
+  public List<Student> searchAllStudentList() {
+    return studentRepository.findAllStudents();
+  }
+
   // Javaコースの受講生コース情報を検索
   public List<StudentCourse> searchStudentCourseList() {
     return studentCourseRepository.searchStudentCourse();
@@ -74,5 +79,10 @@ public class StudentService {
   // 以前のCRUD課題：全コース
   public List<StudentCourse> findAllStudentCourses() {
     return studentCourseRepository.findAll();
+  }
+
+  // 新規受講生情報の登録
+  public void registerNewStudent(Student student) {
+    studentRepository.registerNewStudent(student);
   }
 }

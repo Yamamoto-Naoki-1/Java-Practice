@@ -43,4 +43,16 @@ public interface StudentRepository {
   // 受講生管理システム用：全受講生を検索
   @Select("SELECT * FROM students")
   List<Student> findAllStudents();
+
+  // 新規受講生情報の登録
+  @Insert("""
+      INSERT INTO students (
+          name, furigana, nickname, email, city,
+          age, gender, remark
+      ) VALUES (
+          #{name}, #{furigana}, #{nickname}, #{email}, #{city},
+          #{age}, #{gender}, #{remark}
+      )
+      """)
+  void registerNewStudent(Student student);
 }
