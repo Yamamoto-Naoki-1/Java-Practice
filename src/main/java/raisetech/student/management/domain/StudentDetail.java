@@ -11,4 +11,7 @@ import raisetech.student.management.data.StudentCourse;
 public class StudentDetail {
   private Student student;
   private List<StudentCourse> studentCourse;
+
+  // 新規登録フォーム用のコース情報
+  private StudentCourse studentCourseInput;
 }

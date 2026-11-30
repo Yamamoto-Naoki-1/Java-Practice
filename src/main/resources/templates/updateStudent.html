@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>受講生更新</title>
+</head>
+<body>
+
+<h1>受講生更新</h1>
+
+<form th:action="@{/updatestudent}" th:object="${studentDetail}" method="post">
+
+  <!-- 受講生IDを保持 -->
+  <input type="hidden" th:field="*{student.id}">
+
+  <div>
+    <label for="name">名前:</label>
+    <input type="text" id="name" th:field="*{student.name}" required>
+  </div>
+
+  <div>
+    <label for="furigana">フリガナ:</label>
+    <input type="text" id="furigana" th:field="*{student.furigana}" required>
+  </div>
+
+  <div>
+    <label for="nickname">ニックネーム:</label>
+    <input type="text" id="nickname" th:field="*{student.nickname}">
+  </div>
+
+  <div>
+    <label for="email">メールアドレス:</label>
+    <input type="email" id="email" th:field="*{student.email}" required>
+  </div>
+
+  <div>
+    <label for="city">住所・地域:</label>
+    <input type="text" id="city" th:field="*{student.city}">
+  </div>
+
+  <div>
+    <label for="age">年齢:</label>
+    <input type="number" id="age" th:field="*{student.age}" min="0" max="255" required>
+  </div>
+
+  <div>
+    <label for="gender">性別:</label>
+    <input type="text" id="gender" th:field="*{student.gender}">
+  </div>
+
+  <div>
+    <label for="remark">備考:</label>
+    <textarea id="remark" th:field="*{student.remark}"></textarea>
+  </div>
+
+  <div>
+    <button type="submit">更新</button>
+  </div>
+
+</form>
+
+</body>
+</html>

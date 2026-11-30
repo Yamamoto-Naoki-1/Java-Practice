@@ -4,6 +4,7 @@ import java.util.List;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
@@ -48,11 +49,31 @@ public interface StudentRepository {
   @Insert("""
       INSERT INTO students (
           name, furigana, nickname, email, city,
-          age, gender, remark
+          age, gender, remark, is_deleted
       ) VALUES (
           #{name}, #{furigana}, #{nickname}, #{email}, #{city},
-          #{age}, #{gender}, #{remark}
+          #{age}, #{gender}, #{remark}, false
       )
       """)
+  @Options(useGeneratedKeys = true, keyProperty = "id")
   void registerNewStudent(Student student);
+
+  // IDで受講生を検索
+  @Select("SELECT * FROM students WHERE id = #{id}")
+  Student findStudentById(@Param("id") Integer id);
+
+  // 受講生情報を更新
+  @Update("""
+      UPDATE students SET
+          name = #{name},
+          furigana = #{furigana},
+          nickname = #{nickname},
+          email = #{email},
+          city = #{city},
+          age = #{age},
+          gender = #{gender},
+          remark = #{remark}
+      WHERE id = #{id}
+      """)
+  void updateStudentInfo(Student student);
 }
