@@ -3,6 +3,7 @@ package raisetech.student.management.service;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import raisetech.student.management.controller.converter.StudentConverter;
 import raisetech.student.management.data.Student;
 import raisetech.student.management.data.StudentCourse;
@@ -81,8 +82,29 @@ public class StudentService {
     return studentCourseRepository.findAll();
   }
 
-  // 新規受講生情報の登録
-  public void registerNewStudent(Student student) {
+  // 新規受講生情報とコース情報を登録
+  @Transactional
+  public void registerNewStudent(StudentDetail studentDetail) {
+    Student student = studentDetail.getStudent();
+    StudentCourse studentCourse = studentDetail.getStudentCourseInput();
+
+    // 受講生情報を登録
     studentRepository.registerNewStudent(student);
+
+    // 自動採番された受講生IDをコース情報に設定
+    studentCourse.setStudentId(student.getId());
+
+    // コース情報を登録
+    studentCourseRepository.registerStudentCourse(studentCourse);
+  }
+
+  // IDで受講生を検索
+  public Student findStudentById(Integer id) {
+    return studentRepository.findStudentById(id);
+  }
+
+  // 受講生情報を更新
+  public void updateStudentInfo(Student student) {
+    studentRepository.updateStudentInfo(student);
   }
 }

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -20,20 +21,30 @@
     <th>年齢</th>
     <th>性別</th>
     <th>備考</th>
+    <th>コース名</th>
   </tr>
   </thead>
 
   <tbody>
-  <tr th:each="student : ${studentList}">
-    <td th:text="${student.id}"></td>
-    <td th:text="${student.name}"></td>
-    <td th:text="${student.furigana}"></td>
-    <td th:text="${student.nickname}"></td>
-    <td th:text="${student.email}"></td>
-    <td th:text="${student.city}"></td>
-    <td th:text="${student.age}"></td>
-    <td th:text="${student.gender}"></td>
-    <td th:text="${student.remark}"></td>
+  <tr th:each="detail : ${studentList}">
+    <td th:text="${detail.student.id}"></td>
+    <td>
+      <a th:href="@{/updatestudent/{id}(id=${detail.student.id})}"
+         th:text="${detail.student.name}"></a>
+    </td>
+    <td th:text="${detail.student.furigana}"></td>
+    <td th:text="${detail.student.nickname}"></td>
+    <td th:text="${detail.student.email}"></td>
+    <td th:text="${detail.student.city}"></td>
+    <td th:text="${detail.student.age}"></td>
+    <td th:text="${detail.student.gender}"></td>
+    <td th:text="${detail.student.remark}"></td>
+    <td>
+      <span th:each="course, stat : ${detail.studentCourse}">
+        <span th:text="${course.courseName}"></span>
+        <br th:if="${!stat.last}">
+      </span>
+    </td>
   </tr>
   </tbody>
 </table>

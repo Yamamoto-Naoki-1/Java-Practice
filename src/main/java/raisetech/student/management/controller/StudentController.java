@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -24,24 +25,47 @@ public class StudentController {
     this.service = service;
   }
 
-  // 今回の課題：受講生一覧をHTMLで表示
+  // 今回の課題：受講生とコース情報を一覧画面に表示
   @GetMapping("/studentList")
   public String getStudentList(Model model) {
-    model.addAttribute("studentList", service.searchAllStudentList());
+    model.addAttribute("studentList", service.searchStudentListWithCourse());
     return "studentList";
   }
 
   // 新規受講生登録画面
   @GetMapping("/registerstudent")
   public String registerStudent(Model model) {
-    model.addAttribute("studentDetail", new StudentDetail());
+    StudentDetail studentDetail = new StudentDetail();
+    studentDetail.setStudent(new Student());
+    studentDetail.setStudentCourseInput(new StudentCourse());
+
+    model.addAttribute("studentDetail", studentDetail);
     return "registerStudent";
   }
 
-  // 新規受講生情報の登録
+  // 新規受講生情報とコース情報の登録
   @PostMapping("/registerstudent")
   public String registerStudent(StudentDetail studentDetail) {
-    service.registerNewStudent(studentDetail.getStudent());
+    service.registerNewStudent(studentDetail);
+    return "redirect:/studentList";
+  }
+
+  // IDで受講生情報を取得して更新画面を表示
+  @GetMapping("/updatestudent/{id}")
+  public String showUpdateStudent(@PathVariable Integer id, Model model) {
+    Student student = service.findStudentById(id);
+
+    StudentDetail studentDetail = new StudentDetail();
+    studentDetail.setStudent(student);
+
+    model.addAttribute("studentDetail", studentDetail);
+    return "updateStudent";
+  }
+
+  // 受講生情報を更新
+  @PostMapping("/updatestudent")
+  public String updateStudent(StudentDetail studentDetail) {
+    service.updateStudentInfo(studentDetail.getStudent());
     return "redirect:/studentList";
   }
 

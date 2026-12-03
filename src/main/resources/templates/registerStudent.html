@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -47,6 +48,25 @@
   <div>
     <label for="remark">備考:</label>
     <textarea id="remark" th:field="*{student.remark}"></textarea>
+  </div>
+
+  <!-- コース情報 -->
+  <div>
+    <label for="courseName">コース名:</label>
+    <input type="text" id="courseName"
+           th:field="*{studentCourseInput.courseName}" required>
+  </div>
+
+  <div>
+    <label for="startDate">受講開始日:</label>
+    <input type="date" id="startDate"
+           th:field="*{studentCourseInput.startDate}" required>
+  </div>
+
+  <div>
+    <label for="expectedEndDate">受講終了予定日:</label>
+    <input type="date" id="expectedEndDate"
+           th:field="*{studentCourseInput.expectedEndDate}" required>
   </div>
 
   <div>
