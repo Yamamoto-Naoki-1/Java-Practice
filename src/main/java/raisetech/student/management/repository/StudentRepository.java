@@ -41,8 +41,8 @@ public interface StudentRepository {
   @Select("SELECT * FROM students WHERE age >= 30 AND age < 40")
   List<Student> search();
 
-  // 受講生管理システム用：全受講生を検索
-  @Select("SELECT * FROM students")
+  // 受講生管理システム用：キャンセルされていない受講生を検索
+  @Select("SELECT * FROM students WHERE is_deleted = false")
   List<Student> findAllStudents();
 
   // 新規受講生情報の登録
@@ -64,16 +64,17 @@ public interface StudentRepository {
 
   // 受講生情報を更新
   @Update("""
-      UPDATE students SET
-          name = #{name},
-          furigana = #{furigana},
-          nickname = #{nickname},
-          email = #{email},
-          city = #{city},
-          age = #{age},
-          gender = #{gender},
-          remark = #{remark}
-      WHERE id = #{id}
-      """)
+    UPDATE students SET
+        name = #{name},
+        furigana = #{furigana},
+        nickname = #{nickname},
+        email = #{email},
+        city = #{city},
+        age = #{age},
+        gender = #{gender},
+        remark = #{remark},
+        is_deleted = #{deleted}
+    WHERE id = #{id}
+    """)
   void updateStudentInfo(Student student);
 }
