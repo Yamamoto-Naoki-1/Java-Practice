@@ -1,0 +1,32 @@
+package raisetech.student.management.controller;
+
+import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import raisetech.student.management.domain.StudentDetail;
+import raisetech.student.management.service.StudentService;
+
+@RestController
+@RequestMapping("/api")
+public class StudentApiController {
+
+  private final StudentService service;
+
+  public StudentApiController(StudentService service) {
+    this.service = service;
+  }
+
+  @GetMapping("/studentDetails")
+  public List<StudentDetail> getStudentDetails() {
+    return service.searchStudentListWithCourse();
+  }
+
+  @PostMapping("/student")
+  public String registerStudent(@RequestBody StudentDetail studentDetail) {
+    service.registerNewStudent(studentDetail);
+    return "受講生を登録しました：" + studentDetail.getStudent().getName();
+  }
+}
