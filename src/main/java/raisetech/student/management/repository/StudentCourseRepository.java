@@ -13,9 +13,9 @@ public interface StudentCourseRepository {
   @Select("SELECT * FROM students_courses")
   List<StudentCourse> findAll();
 
-  // Javaコースを検索
+  // Javaコースの受講情報を検索
   @Select("SELECT * FROM students_courses WHERE course_name = 'Javaコース'")
-  List<StudentCourse> searchStudentCourse();
+  List<StudentCourse> findJavaCourseEnrollments();
 
   // 新規受講生のコース情報を登録
   @Insert("""

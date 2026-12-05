@@ -30,8 +30,8 @@ public class StudentService {
   }
 
   // 30代の受講生を検索
-  public List<Student> searchStudentList() {
-    return studentRepository.search();
+  public List<Student> searchStudentsInTheirThirties() {
+    return studentRepository.searchStudentInTheirThirties();
   }
 
   // 受講生管理システム用：全受講生を検索
@@ -39,9 +39,9 @@ public class StudentService {
     return studentRepository.findAllStudents();
   }
 
-  // Javaコースの受講生コース情報を検索
-  public List<StudentCourse> searchStudentCourseList() {
-    return studentCourseRepository.searchStudentCourse();
+  // Javaコースの受講情報を検索
+  public List<StudentCourse> findJavaCourseEnrollments() {
+    return studentCourseRepository.findJavaCourseEnrollments();
   }
 
   // 受講生とコース情報をまとめて検索

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import raisetech.student.management.data.Student;
 import raisetech.student.management.data.StudentCourse;
 import raisetech.student.management.domain.StudentDetail;
@@ -71,8 +72,9 @@ public class StudentController {
 
   // 今回の課題：Javaコース一覧
   @GetMapping("/studentsCourseList")
+  @ResponseBody
   public List<StudentCourse> getStudentCourseList() {
-    return service.searchStudentCourseList();
+    return service.findJavaCourseEnrollments();
   }
 
   // 以前のCRUD課題：全受講生
