@@ -39,7 +39,7 @@ public interface StudentRepository {
 
   // 今回の課題：30代の受講生を検索
   @Select("SELECT * FROM students WHERE age >= 30 AND age < 40")
-  List<Student> search();
+  List<Student> searchStudentInTheirThirties();
 
   // 受講生管理システム用：キャンセルされていない受講生を検索
   @Select("SELECT * FROM students WHERE is_deleted = false")
