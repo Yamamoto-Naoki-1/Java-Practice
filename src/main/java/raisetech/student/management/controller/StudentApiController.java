@@ -1,5 +1,6 @@
 package raisetech.student.management.controller;
 
+import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,7 +26,7 @@ public class StudentApiController {
   }
 
   @PostMapping("/student")
-  public String registerStudent(@RequestBody StudentDetail studentDetail) {
+  public String registerStudent(@Valid @RequestBody StudentDetail studentDetail) {
     service.registerNewStudent(studentDetail);
     return "受講生を登録しました：" + studentDetail.getStudent().getName();
   }
