@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="raisetech.student.management.repository.StudentRepository">
+
+  <!-- 以前のCRUD：全件検索 -->
+  <select id="findAll"
+    resultType="raisetech.student.management.data.Student">
+    SELECT *
+    FROM student
+  </select>
+
+  <!-- 以前のCRUD：名前で検索 -->
+  <select id="searchByName"
+    resultType="raisetech.student.management.data.Student">
+    SELECT *
+    FROM student
+    WHERE name = #{name}
+  </select>
+
+  <!-- 以前のCRUD：登録 -->
+  <insert id="registerStudent">
+    INSERT INTO student (name, age)
+    VALUES (#{name}, #{age})
+  </insert>
+
+  <!-- 以前のCRUD：更新 -->
+  <update id="updateStudent">
+    UPDATE student
+    SET name = #{newName},
+    age = #{age}
+    WHERE id = #{id}
+  </update>
+
+  <!-- 以前のCRUD：削除 -->
+  <delete id="deleteStudent">
+    DELETE FROM student
+    WHERE id = #{id}
+  </delete>
+
+  <!-- 30代の受講生を検索 -->
+  <select id="searchStudentInTheirThirties"
+    resultType="raisetech.student.management.data.Student">
+    SELECT *
+    FROM students
+    WHERE age >= 30 AND age &lt; 40
+  </select>
+
+  <!-- キャンセルされていない受講生を検索 -->
+  <select id="findAllStudents"
+    resultType="raisetech.student.management.data.Student">
+    SELECT *
+    FROM students
+    WHERE is_deleted = false
+  </select>
+
+  <!-- 新規受講生情報の登録 -->
+  <insert id="registerNewStudent"
+    useGeneratedKeys="true"
+    keyProperty="id">
+    INSERT INTO students (
+    name, furigana, nickname, email, city,
+    age, gender, remark, is_deleted
+    )
+    VALUES (
+    #{name}, #{furigana}, #{nickname}, #{email}, #{city},
+    #{age}, #{gender}, #{remark}, false
+    )
+  </insert>
+
+  <!-- IDで受講生を検索 -->
+  <select id="findStudentById"
+    resultType="raisetech.student.management.data.Student">
+    SELECT *
+    FROM students
+    WHERE id = #{id}
+  </select>
+
+  <!-- 受講生情報を更新 -->
+  <update id="updateStudentInfo">
+    UPDATE students
+    SET name = #{name},
+    furigana = #{furigana},
+    nickname = #{nickname},
+    email = #{email},
+    city = #{city},
+    age = #{age},
+    gender = #{gender},
+    remark = #{remark},
+    is_deleted = #{deleted}
+    WHERE id = #{id}
+  </update>
+
+</mapper>
