@@ -8,6 +8,7 @@ import raisetech.student.management.controller.converter.StudentConverter;
 import raisetech.student.management.data.Student;
 import raisetech.student.management.data.StudentCourse;
 import raisetech.student.management.domain.StudentDetail;
+import raisetech.student.management.exception.TestException;
 import raisetech.student.management.repository.StudentCourseRepository;
 import raisetech.student.management.repository.StudentRepository;
 
@@ -99,8 +100,16 @@ public class StudentService {
   }
 
   // IDで受講生を検索
-  public Student findStudentById(Integer id) {
-    return studentRepository.findStudentById(id);
+  public Student findStudentById(Integer id) throws TestException {
+    Student student = studentRepository.findStudentById(id);
+
+    if (student == null) {
+      throw new TestException(
+          "指定された受講生が見つかりません。ID: " + id
+      );
+    }
+
+    return student;
   }
 
   // 受講生情報を更新

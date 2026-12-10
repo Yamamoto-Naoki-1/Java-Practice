@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import raisetech.student.management.data.Student;
 import raisetech.student.management.data.StudentCourse;
 import raisetech.student.management.domain.StudentDetail;
+import raisetech.student.management.exception.TestException;
 import raisetech.student.management.service.StudentService;
 
 @Controller
@@ -54,13 +55,19 @@ public class StudentController {
   // IDで受講生情報を取得して更新画面を表示
   @GetMapping("/updatestudent/{id}")
   public String showUpdateStudent(@PathVariable Integer id, Model model) {
-    Student student = service.findStudentById(id);
+    try {
+      Student student = service.findStudentById(id);
 
-    StudentDetail studentDetail = new StudentDetail();
-    studentDetail.setStudent(student);
+      StudentDetail studentDetail = new StudentDetail();
+      studentDetail.setStudent(student);
 
-    model.addAttribute("studentDetail", studentDetail);
-    return "updateStudent";
+      model.addAttribute("studentDetail", studentDetail);
+      return "updateStudent";
+
+    } catch (TestException e) {
+      model.addAttribute("errorMessage", e.getMessage());
+      return "redirect:/studentList";
+    }
   }
 
   // 受講生情報を更新
