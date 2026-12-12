@@ -13,11 +13,11 @@ import raisetech.student.management.data.StudentCourse;
 public class StudentDetail {
 
   @Valid
+  private StudentCourse studentCourseInput;
+
+  @Valid
   @NotNull(message = "受講生情報を入力してください")
   private Student student;
 
   private List<StudentCourse> studentCourse;
-
-  // 新規登録フォーム用のコース情報
-  private StudentCourse studentCourseInput;
 }
