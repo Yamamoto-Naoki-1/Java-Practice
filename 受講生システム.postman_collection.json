@@ -1,0 +1,551 @@
+{
+  "info": {
+    "_postman_id": "ffb1fd29-3f2f-415c-aab1-18465905fa7e",
+    "name": "受講生ID検索",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60708110",
+    "_collection_link": "https://go.postman.co/collection/60708110-ffb1fd29-3f2f-415c-aab1-18465905fa7e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "受講生ID検索",
+      "item": [
+        {
+          "name": "正常系テスト",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/student/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "student",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "例外系テスト",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/student/999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "student",
+                "999999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "受講生検索",
+      "item": [
+        {
+          "name": "受講生一覧検索（API）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/studentDetails",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "studentDetails"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Javaコース受講一覧",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/studentsCourseList",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "studentsCourseList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "受講生検索（名前）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/studentDetails?name=山田",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "studentDetails"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "山田"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "受講生検索（市区町村）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/studentDetails?city=東京",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "studentDetails"
+              ],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "東京"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "受講生検索（最低年齢）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/studentDetails?minAge=25",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "studentDetails"
+              ],
+              "query": [
+                {
+                  "key": "minAge",
+                  "value": "25"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "受講生検索（最高年齢）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/studentDetails?maxAge=25",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "studentDetails"
+              ],
+              "query": [
+                {
+                  "key": "maxAge",
+                  "value": "25"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "受講生検索（年齢範囲）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/studentDetails?minAge=22&maxAge=25",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "studentDetails"
+              ],
+              "query": [
+                {
+                  "key": "minAge",
+                  "value": "22"
+                },
+                {
+                  "key": "maxAge",
+                  "value": "25"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "受講生検索（複数条件）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/studentDetails?name=山田&minAge=20&maxAge=30",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "studentDetails"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "山田"
+                },
+                {
+                  "key": "minAge",
+                  "value": "20"
+                },
+                {
+                  "key": "maxAge",
+                  "value": "30"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "受講生検索（該当者なし）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/studentDetails?name=存在しない名前",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "studentDetails"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "存在しない名前"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "受講生検索（仮申込確認）",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/studentDetails",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "studentDetails"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "受講生登録",
+      "item": [
+        {
+          "name": "受講生登録（JSON）",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"student\": {\r\n    \"name\": \"Postman登録テスト\",\r\n    \"furigana\": \"ポストマントウロクテスト\",\r\n    \"nickname\": \"Postman\",\r\n    \"email\": \"postman.register@example.com\",\r\n    \"city\": \"東京都\",\r\n    \"age\": 26,\r\n    \"gender\": \"男性\",\r\n    \"remark\": \"Postmanからの登録テスト\"\r\n  },\r\n  \"studentCourseInput\": {\r\n    \"courseName\": \"Javaコース\",\r\n    \"startDate\": \"2026-12-04\",\r\n    \"expectedEndDate\": \"2027-06-04\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/student",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "student"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "受講生情報とコース情報を登録",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"student\": {\r\n    \"name\": \"申込状況テスト\",\r\n    \"furigana\": \"もうしこみじょうきょうてすと\",\r\n    \"nickname\": \"申込テスト\",\r\n    \"email\": \"status-test@example.com\",\r\n    \"city\": \"東京都\",\r\n    \"age\": 25,\r\n    \"gender\": \"男性\",\r\n    \"remark\": \"\"\r\n  },\r\n  \"studentCourseInput\": {\r\n    \"courseName\": \"Javaコース\",\r\n    \"startDate\": \"2026-12-18\",\r\n    \"expectedEndDate\": \"2027-06-18\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/student",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "student"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "コース情報の更新",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"studentId\": 1,\r\n  \"courseName\": \"Javaコース（更新テスト）\",\r\n  \"startDate\": \"2026-04-01\",\r\n  \"expectedEndDate\": \"2026-10-31\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/student-courses/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "student-courses",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "削除テスト",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/student-courses/13",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "student-courses",
+                "13"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "一括更新",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\r\n  {\r\n    \"id\": 1,\r\n    \"studentId\": 1,\r\n    \"courseName\": \"Javaコース（一括更新テスト）\",\r\n    \"startDate\": \"2026-04-01\",\r\n    \"expectedEndDate\": \"2026-10-31\"\r\n  },\r\n  {\r\n    \"id\": 2,\r\n    \"studentId\": 2,\r\n    \"courseName\": \"Webデザインコース（一括更新テスト）\",\r\n    \"startDate\": \"2026-04-15\",\r\n    \"expectedEndDate\": \"2026-11-15\"\r\n  }\r\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/student-courses/bulk",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "student-courses",
+                "bulk"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "申込状況テスト",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"本申込\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/application-statuses/13",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "application-statuses",
+                "13"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "申込状況テスト 異常系",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"未確定\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/application-statuses/13",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "application-statuses",
+                "13"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "存在しないコースIDのテスト",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"受講中\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/application-statuses/9999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "application-statuses",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 package raisetech.student.management.repository;
 
 import java.util.List;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 import raisetech.student.management.data.StudentCourse;
 
 @Mapper
@@ -27,4 +29,19 @@ public interface StudentCourseRepository {
       """)
   @Options(useGeneratedKeys = true, keyProperty = "id")
   void registerStudentCourse(StudentCourse studentCourse);
+
+  // コース情報を更新
+  @Update("""
+      UPDATE students_courses
+      SET student_id = #{studentId},
+          course_name = #{courseName},
+          start_date = #{startDate},
+          expected_end_date = #{expectedEndDate}
+      WHERE id = #{id}
+      """)
+  int updateStudentCourse(StudentCourse studentCourse);
+
+  // コース情報を削除
+  @Delete("DELETE FROM students_courses WHERE id = #{id}")
+  int deleteStudentCourse(Integer id);
 }

@@ -13,6 +13,7 @@ import raisetech.student.management.data.StudentCourse;
 public class StudentDetail {
 
   @Valid
+  @NotNull(message = "コース情報を入力してください")
   private StudentCourse studentCourseInput;
 
   @Valid
