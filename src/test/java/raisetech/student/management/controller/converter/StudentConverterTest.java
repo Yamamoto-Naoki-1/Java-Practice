@@ -1,3 +1,4 @@
+
 package raisetech.student.management.controller.converter;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -18,6 +19,7 @@ class StudentConverterTest {
   void before() {
     sut = new StudentConverter();
   }
+
   @Test
   void 受講生詳細の変換_正常に変換できること() {
     // 準備
@@ -31,8 +33,7 @@ class StudentConverterTest {
 
     // 実行
     List<StudentDetail> actual = sut.convertStudentDetails(
-        List.of(student),
-        List.of(course)
+        List.of(student), List.of(course), List.of()
     );
 
     // 検証
@@ -60,8 +61,7 @@ class StudentConverterTest {
 
     // 実行
     List<StudentDetail> actual = sut.convertStudentDetails(
-        List.of(student),
-        List.of(course1, course2)
+        List.of(student), List.of(course1, course2), List.of()
     );
 
     // 検証
@@ -98,7 +98,8 @@ class StudentConverterTest {
     // 実行
     List<StudentDetail> actual = sut.convertStudentDetails(
         List.of(student1, student2),
-        List.of(course1, course2, course3)
+        List.of(course1, course2, course3),
+        List.of()
     );
 
     // 検証
@@ -123,8 +124,7 @@ class StudentConverterTest {
 
     // 実行
     List<StudentDetail> actual = sut.convertStudentDetails(
-        List.of(student),
-        List.of()
+        List.of(student), List.of(), List.of()
     );
 
     // 検証
@@ -142,8 +142,7 @@ class StudentConverterTest {
 
     // 実行
     List<StudentDetail> actual = sut.convertStudentDetails(
-        List.of(),
-        List.of(course)
+        List.of(), List.of(course), List.of()
     );
 
     // 検証

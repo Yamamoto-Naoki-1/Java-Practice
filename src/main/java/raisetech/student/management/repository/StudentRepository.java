@@ -4,6 +4,7 @@ import java.util.List;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import raisetech.student.management.data.Student;
+import raisetech.student.management.data.StudentSearchCriteria;
 
 @Mapper
 public interface StudentRepository {
@@ -36,6 +37,9 @@ public interface StudentRepository {
   // キャンセルされていない受講生を検索
   List<Student> findAllStudents();
 
+  // 検索条件を指定して受講生を検索
+  List<Student> searchStudents(StudentSearchCriteria criteria);
+
   // 新規受講生情報の登録
   void registerNewStudent(Student student);
 
@@ -43,5 +47,8 @@ public interface StudentRepository {
   Student findStudentById(@Param("id") Integer id);
 
   // 受講生情報を更新
-  void updateStudentInfo(Student student);
+  int updateStudentInfo(Student student);
+
+  // 受講生情報の論理削除
+  int deleteStudentInfo(@Param("id") Integer id);
 }
