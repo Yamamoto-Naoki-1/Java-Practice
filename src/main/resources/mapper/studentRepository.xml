@@ -45,6 +45,7 @@
     SELECT *
     FROM students
     WHERE age >= 30 AND age &lt; 40
+    AND is_deleted = false
   </select>
 
   <!-- キャンセルされていない受講生を検索 -->
@@ -75,6 +76,7 @@
     SELECT *
     FROM students
     WHERE id = #{id}
+    AND is_deleted = false
   </select>
 
   <!-- 受講生情報を更新 -->
@@ -87,9 +89,47 @@
     city = #{city},
     age = #{age},
     gender = #{gender},
-    remark = #{remark},
-    is_deleted = #{deleted}
+    remark = #{remark}
     WHERE id = #{id}
+    AND is_deleted = false
   </update>
+
+  <!-- 受講生情報の論理削除 -->
+  <update id="deleteStudentInfo">
+    UPDATE students
+    SET is_deleted = true
+    WHERE id = #{id}
+    AND is_deleted = false
+  </update>
+
+  <!-- 検索条件を指定して受講生を検索 -->
+  <select id="searchStudents"
+    parameterType="raisetech.student.management.data.StudentSearchCriteria"
+    resultType="raisetech.student.management.data.Student">
+
+    SELECT *
+    FROM students
+    <where>
+      is_deleted = false
+
+      <if test="name != null and name != ''">
+        AND name LIKE CONCAT('%', #{name}, '%')
+      </if>
+
+      <if test="city != null and city != ''">
+        AND city LIKE CONCAT('%', #{city}, '%')
+      </if>
+
+      <if test="minAge != null">
+        AND age &gt;= #{minAge}
+      </if>
+
+      <if test="maxAge != null">
+        AND age &lt;= #{maxAge}
+      </if>
+    </where>
+
+    ORDER BY id
+  </select>
 
 </mapper>

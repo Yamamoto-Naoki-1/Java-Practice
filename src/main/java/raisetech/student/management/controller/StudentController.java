@@ -77,6 +77,13 @@ public class StudentController {
     return "redirect:/studentList";
   }
 
+  // 受講生情報を論理削除
+  @PostMapping("/deletestudent/{id}")
+  public String deleteStudentInfo(@PathVariable Integer id) {
+    service.deleteStudentInfo(id);
+    return "redirect:/studentList";
+  }
+
   // 今回の課題：Javaコース一覧
   @GetMapping("/studentsCourseList")
   @ResponseBody

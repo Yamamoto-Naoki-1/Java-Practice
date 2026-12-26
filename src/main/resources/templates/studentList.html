@@ -45,6 +45,13 @@
         <br th:if="${!stat.last}">
       </span>
     </td>
+    <td>
+      <form th:action="@{/deletestudent/{id}(id=${detail.student.id})}"
+            method="post"
+            onsubmit="return confirm('この受講生を削除しますか？');">
+        <button type="submit">削除</button>
+      </form>
+    </td>
   </tr>
   </tbody>
 </table>
